@@ -23,8 +23,8 @@ NotiTop reads your notifications to show them, and that's it. **Everything happe
 
 ## Install
 
-1. Install the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) if you don't have it.
-2. Download `NotiTop.exe` from [Releases](../../releases) and run it.
+1. Download `NotiTop.exe` from [Releases](../../releases) and run it. Nothing else to install.
+2. NotiTop isn't code-signed yet, so Windows SmartScreen may warn you. Click **More info → Run anyway**.
 3. Windows will ask for permission to read notifications. Say yes.
 
 On first run, NotiTop starts with Windows. You can turn that off in its settings.
