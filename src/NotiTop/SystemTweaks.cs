@@ -92,6 +92,14 @@ public static class StartWithWindows
 
 public static class Shell
 {
+    /// <summary>Brings up the app that sent the notification; falls back to the notification center.</summary>
+    public static void OpenApp(string? appId)
+    {
+        if (string.IsNullOrWhiteSpace(appId)) { OpenNotificationCenter(); return; }
+        try { Process.Start(new ProcessStartInfo("explorer.exe", "shell:AppsFolder\\" + appId) { UseShellExecute = true }); }
+        catch { OpenNotificationCenter(); }
+    }
+
     public static void OpenNotificationCenter()
     {
         try { Process.Start(new ProcessStartInfo("ms-actioncenter:") { UseShellExecute = true }); } catch { }

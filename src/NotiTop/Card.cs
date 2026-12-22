@@ -66,8 +66,6 @@ public class Card : Border
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 8), LastChildFill = false };
         _dot = new Ellipse { Width = 8, Height = 8, Fill = B(s.Accent), Margin = new Thickness(0, 0, 9, 0), VerticalAlignment = VerticalAlignment.Center };
         head.Children.Add(_dot);
-        if (s.ShowAppIcon && n.Icon != null)
-            head.Children.Add(new Image { Source = n.Icon, Width = 16, Height = 16, Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center });
         head.Children.Add(new TextBlock
         {
             Text = n.App.ToUpperInvariant(), FontFamily = Mono, FontSize = 11.5, Foreground = B(s.Data),
@@ -89,8 +87,28 @@ public class Card : Border
         head.Children.Add(time);
         stack.Children.Add(head);
 
+        // Content: big app logo on the left, title and text on the right
+        var content = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        if (s.ShowAppIcon && n.Icon != null)
+        {
+            var row = new Grid();
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            var logo = new Image
+            {
+                Source = n.Icon, Width = 46, Height = 46, Margin = new Thickness(0, 2, 14, 0),
+                VerticalAlignment = VerticalAlignment.Top, Clip = new RectangleGeometry(new Rect(0, 0, 46, 46), 11, 11)
+            };
+            RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
+            row.Children.Add(logo);
+            Grid.SetColumn(content, 1);
+            row.Children.Add(content);
+            stack.Children.Add(row);
+        }
+        else stack.Children.Add(content);
+
         if (!string.IsNullOrWhiteSpace(n.Title))
-            stack.Children.Add(new TextBlock
+            content.Children.Add(new TextBlock
             {
                 Text = s.Uppercase ? n.Title.ToUpperInvariant() : n.Title,
                 FontFamily = s.Uppercase ? Display : Text, FontWeight = s.Uppercase ? FontWeights.Normal : FontWeights.Bold,
@@ -98,7 +116,7 @@ public class Card : Border
                 MaxHeight = 52, TextTrimming = TextTrimming.CharacterEllipsis
             });
         if (!string.IsNullOrWhiteSpace(n.Body))
-            stack.Children.Add(new TextBlock
+            content.Children.Add(new TextBlock
             {
                 Text = n.Body, FontFamily = Text, FontSize = 14, Foreground = B(s.Body), TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 5, 0, 0), MaxHeight = 78, TextTrimming = TextTrimming.CharacterEllipsis

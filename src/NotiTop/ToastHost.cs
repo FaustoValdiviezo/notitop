@@ -95,7 +95,7 @@ public class ToastWindow : Window
         _card = new Card(s, n);
         Content = _card;
         _card.CloseClicked += () => host.Close(this);
-        _card.BodyClicked += () => { host.Close(this); Shell.OpenNotificationCenter(); };
+        _card.BodyClicked += () => { host.Close(this); Shell.OpenApp(n.AppId); };
 
         // Hover pauses the countdown, like a person would expect
         _left = TimeSpan.FromSeconds(Math.Clamp(s.Seconds, 2, 60));
